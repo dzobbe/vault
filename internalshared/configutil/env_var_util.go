@@ -82,6 +82,13 @@ var (
 		transit.EnvVaultTransitSealDisableRenewal: "disable_renewal",
 	}
 
+	TDXEnvVars = map[string]string{
+		"VAULT_TDX_DEVICE":      "device",
+		"VAULT_TDX_SW_KEY_NAME": "sw_key_name",
+		"VAULT_TDX_SALT":        "salt",
+		"VAULT_TDX_KEY_ID":      "key_id",
+	}
+
 	// TransitPrioritizeConfigValues are the variables where file config takes precedence over env vars in transit seals
 	TransitPrioritizeConfigValues = []string{
 		"token",

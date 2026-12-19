@@ -153,6 +153,7 @@ const (
 	SealConfigTypeHsmAutoDeprecated = SealConfigType(wrapping.WrapperTypeHsmAuto)
 	SealConfigTypeTransit           = SealConfigType(wrapping.WrapperTypeTransit)
 	SealConfigTypeGcpCkms           = SealConfigType(wrapping.WrapperTypeGcpCkms)
+	SealConfigTypeTdx               = SealConfigType("tdx")
 
 	// SealConfigTypeRecovery is an alias for SealConfigTypeShamir since all recovery seals are
 	// defaultSeals using shamir wrappers.

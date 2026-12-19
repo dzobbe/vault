@@ -73,6 +73,15 @@ func Test_getEnvConfig(t *testing.T) {
 			map[string]string{"address": "test_address", "token": "test_token", "key_name": "test_key_name", "mount_path": "test_mount_path"},
 		},
 		{
+			"TDX wrapper",
+			&KMS{
+				Type:     "tdx",
+				Priority: 1,
+			},
+			map[string]string{"VAULT_TDX_DEVICE": "/dev/tdx_guest", "VAULT_TDX_SW_KEY_NAME": "vault-root", "VAULT_TDX_SALT": "abcd", "VAULT_TDX_KEY_ID": "tdx/test"},
+			map[string]string{"device": "/dev/tdx_guest", "sw_key_name": "vault-root", "salt": "abcd", "key_id": "tdx/test"},
+		},
+		{
 			"Environment vars not set",
 			&KMS{
 				Type:     "awskms",

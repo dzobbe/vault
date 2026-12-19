@@ -231,6 +231,7 @@ var kmsSealAddressKeys = map[string][]string{
 	wrapping.WrapperTypeOciKms.String():        {"key_id", "crypto_endpoint", "management_endpoint"},
 	wrapping.WrapperTypePkcs11.String():        {},
 	wrapping.WrapperTypeTransit.String():       {"address"},
+	"tdx": {},
 }
 
 // normalizeKMSSealConfigAddrs takes a kms seal type, a config key, and its
@@ -315,6 +316,9 @@ func configureWrapper(configKMS *KMS, infoKeys *[]string, info *map[string]strin
 	case wrapping.WrapperTypePkcs11:
 		return nil, fmt.Errorf("KMS type 'pkcs11' requires the Vault Enterprise HSM binary")
 
+	case wrapping.WrapperType("tdx"):
+		wrapper, kmsInfo, err = GetTDXKMSFunc(configKMS, opts...)
+
 	default:
 		return nil, fmt.Errorf("Unknown KMS type %q", configKMS.Type)
 	}
@@ -388,6 +392,13 @@ var GetAWSKMSFunc = func(kms *KMS, opts ...wrapping.Option) (wrapping.Wrapper, m
 		}
 	}
 	return wrapper, info, nil
+}
+
+// GetTDXKMSFunc constructs a TDX auto-unseal wrapper. The default returns an
+// error until helper/wrapping/tdx registers the real implementation via init
+// (blank-imported from the server command).
+var GetTDXKMSFunc = func(kms *KMS, opts ...wrapping.Option) (wrapping.Wrapper, map[string]string, error) {
+	return nil, nil, fmt.Errorf("tdx seal support is not linked into this binary")
 }
 
 func GetAzureKeyVaultKMSFunc(kms *KMS, opts ...wrapping.Option) (wrapping.Wrapper, map[string]string, error) {
@@ -495,6 +506,8 @@ func getEnvConfig(kms *KMS) map[string]string {
 		wrapperEnvVars = OCIKMSEnvVars
 	case wrapping.WrapperTypeTransit:
 		wrapperEnvVars = TransitEnvVars
+	case wrapping.WrapperType("tdx"):
+		wrapperEnvVars = TDXEnvVars
 	default:
 		return nil
 	}

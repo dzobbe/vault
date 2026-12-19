@@ -12,6 +12,7 @@ import (
 	base "github.com/hashicorp/vault/command/base"
 	client "github.com/hashicorp/vault/command/client"
 	_ "github.com/hashicorp/vault/helper/builtinplugins"
+	_ "github.com/hashicorp/vault/helper/wrapping/tdx" // registers TDX auto-unseal
 	physRaft "github.com/hashicorp/vault/physical/raft"
 	"github.com/hashicorp/vault/sdk/logical"
 	"github.com/hashicorp/vault/sdk/physical"

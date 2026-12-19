@@ -1,0 +1,4 @@
+```release-note:feature
+**Auto-Unseal (TDX)**: Add `seal "tdx"` auto-unseal using Intel TDX hardware sealing (`TDG.MR.KEY.GET`) via `/dev/tdx_guest`. Requires a TDX module with `HW_SEALING` and a guest kernel that exposes `TDX_CMD_KEY_GET`.
+
+```
